@@ -1,28 +1,27 @@
 <!doctype html>
-<!-- header.png・videoduplicatefinder.png・czkawka.png の元。各 section を、書いてある大きさのまま PNG に撮る。
-     ほかの 3 枚は、それぞれのリポジトリの docs/images/banner.png の写し -->
+<!-- card-*.png の元。1 枚 415×176。body の class（dark / light）を切り替えて、.card を 2 倍の大きさ・背景なしで PNG に撮る -->
 <meta charset="utf-8" />
 <style>
-  * { margin: 0; }
-  section { width: 2000px; height: 1000px; background: #000; color: #fff; position: relative; overflow: hidden; font-family: "Inter", "Segoe UI", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
-  h1 { position: absolute; left: 170px; top: 325px; font-size: 176px; line-height: 1.15; font-weight: 700; letter-spacing: -6px; white-space: nowrap; }
-  i { position: absolute; left: 175px; top: 560px; width: 88px; height: 6px; background: #fff; }
-  p { position: absolute; left: 173px; top: 615px; font-size: 46px; font-weight: 700; white-space: nowrap; }
-  svg { position: absolute; fill: none; stroke: #fff; stroke-width: 60; stroke-linejoin: miter; }
-  #header { height: 560px; }
-  #header h1 { top: 125px; }
-  #header i { top: 350px; }
-  #header p { top: 398px; }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: transparent; font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+  .dark { --bg: #111318; --fg: #f4f5f7; --sub: #a3a9b5; --line: #ffffff1f; --glow: 34%; --tile: #ffffff12; --mark: #fff; }
+  .light { --bg: #fafbfc; --fg: #15171c; --sub: #59606d; --line: #0000001a; --glow: 22%; --tile: #ffffffb8; --mark: #15171c; }
+  .card { width: 415px; height: 176px; margin-bottom: 10px; padding: 22px 24px; position: relative; overflow: hidden; border-radius: 20px; color: var(--fg); border: 1px solid var(--line);
+    background: radial-gradient(300px 220px at 100% 0%, color-mix(in srgb, var(--c) var(--glow), transparent), transparent), var(--bg); background-origin: border-box; }
+  .kind { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: color-mix(in srgb, var(--c) 72%, var(--fg)); }
+  h2 { font-size: 25px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin-top: 30px; }
+  p { font-size: 14.5px; line-height: 1.5; color: var(--sub); margin-top: 7px; white-space: nowrap; }
+  .icon { position: absolute; right: 22px; top: 20px; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--tile); border: 1px solid var(--line); }
+  svg { width: 30px; height: 30px; fill: none; stroke: var(--mark); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #me { background: radial-gradient(260px 200px at 0% 100%, #22c3a666, transparent), radial-gradient(300px 220px at 100% 0%, #7c6cff80, transparent), radial-gradient(220px 160px at 75% 110%, #ff8a5c4d, transparent), var(--bg); background-origin: border-box; }
+  #me h2 { font-size: 40px; letter-spacing: -.035em; margin-top: 34px; }
+  #me p { font-size: 16px; color: var(--fg); margin-top: 4px; }
 </style>
-<section id="header">
-  <h1>Hoyomaru</h1><i></i><p>自分の作業を、少し楽に。</p>
-  <svg style="left: 1420px; top: 95px" width="400" height="370" viewBox="0 0 400 370"><path d="M0 370V80L80 0V145H320V80L400 0V290L320 370V225H80V290Z" stroke="none" fill="#fff" /></svg>
-</section>
-<section id="videoduplicatefinder">
-  <h1>VDF</h1><i></i><p>85 秒の比較を、約 7 秒に。</p>
-  <svg style="left: 1210px; top: 210px" width="620" height="580" viewBox="0 0 620 580"><path d="M150 140V30H590V400H480" /><rect x="30" y="180" width="440" height="370" /><path d="M190 270V460L350 365Z" fill="#fff" stroke="none" /></svg>
-</section>
-<section id="czkawka">
-  <h1>czkawka</h1><i></i><p>初回スキャンを、約 27% 速く。</p>
-  <svg style="left: 1250px; top: 200px" width="580" height="600" viewBox="0 0 580 600"><circle cx="240" cy="240" r="210" /><path d="M390 390L560 560" /><path d="M150 200H330M150 285H330" stroke-width="44" /></svg>
-</section>
+<body class="dark">
+<div class="card" id="me"><h2>Hoyomaru</h2><p>自分の作業を、少し楽に。</p></div>
+<div class="card" id="ludifolio" style="--c: #7c6cff"><div class="kind">Windows アプリ</div><div class="icon"><svg viewBox="0 0 523 597" style="fill: var(--mark); stroke: none"><path fill-rule="evenodd" d="M0 186 L165 21 V432 H503 L338 597 H0 Z M65 214 L99 180 V498 H344 L310 532 H65 Z" /><path d="M198 0 H264 V333 H523 V400 H198 Z" /></svg></div><h2>Ludifolio</h2><p>持っているゲームの新しい版と翻訳パッチを探す</p></div>
+<div class="card" id="person-media-merger" style="--c: #22c3a6"><div class="kind">Windows アプリ</div><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 19V5h6l2.5 3H21v11z" /><circle cx="12" cy="12" r="1.6" /><path d="M8.8 16.6c.6-1.4 1.8-2 3.2-2s2.6.6 3.2 2" /></svg></div><h2>person-media-merger</h2><p>写真・動画を、顔で 1 人 1 フォルダにまとめる</p></div>
+<div class="card" id="jd2-extensions" style="--c: #3b9dff"><div class="kind">ブラウザ拡張機能</div><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 16v5h16v-5" /></svg></div><h2>jd2-extensions</h2><p>Linkex と Gofile から JDownloader 2 へ渡す</p></div>
+<div class="card" id="videoduplicatefinder" style="--c: #ff6f91"><div class="kind">改造版 · 比較 85 秒 → 約 7 秒</div><div class="icon"><svg viewBox="0 0 24 24"><path d="M7 7V3h14v12h-4" /><rect x="3" y="7" width="14" height="14" rx="1.5" /><path d="M8.5 11.2v5.6l4.5-2.8z" /></svg></div><h2>videoduplicatefinder</h2><p>重複動画を探すツールを、日本語にして速く</p></div>
+<div class="card" id="czkawka" style="--c: #ffa53b"><div class="kind">改造版 · 初回スキャン 約 27% 高速</div><div class="icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5" /><path d="M16 16l5 5M7.5 9h6M7.5 12h6" /></svg></div><h2>czkawka</h2><p>重複ファイルを探すツールを、NAS・HDD で速く</p></div>
+</body>
