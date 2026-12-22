@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- terminal-dark.png・terminal-light.png の元。body の class（dark / light）を切り替えて、#terminal を 2 倍の大きさ・背景なしで撮る -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; } body { background: transparent; }
+  .dark { --bg: #161b22; --fg: #c9d1d9; --dim: #616e7f; --key: #ffa657; --val: #a5d6ff; --art: #c9d1d9; }
+  .light { --bg: #f6f8fa; --fg: #24292f; --dim: #c2cfde; --key: #953800; --val: #0a3069; --art: #24292f; }
+  #terminal { width: 838px; height: 400px; border-radius: 15px; background: var(--bg); color: var(--fg); font: 15px/20px Consolas, "BIZ UDGothic", monospace; padding: 28px 26px; display: flex; gap: 34px; }
+  #art { white-space: pre; font: 13px/14px Consolas, monospace; color: var(--art); width: 290px; padding-top: 28px; }
+  #info { flex: 1; min-width: 0; } .r { display: flex; white-space: nowrap; } .r i { flex: 1; min-width: 0; overflow: hidden; color: var(--dim); font-style: normal; margin: 0 6px; direction: rtl; }
+  .k { color: var(--key); } .v { color: var(--val); } .h { display: flex; white-space: nowrap; margin-top: 20px; } .h:first-child { margin-top: 0; } .h::after { content: ""; flex: 1; border-top: 1px solid var(--dim); margin: 10px 0 0 8px; }
+</style>
+<body class="dark">
+<div id="terminal"><div id="art"></div><div id="info"></div></div>
+<script>
+  const rows = [['h', 'hoyomaru@github'], ['OS', 'Windows 11'], ['Languages', 'Rust, TypeScript, Python, C#'], ['Frameworks', 'GPUI, WXT'], ['Motto', '自分の作業を、少し楽に。'],
+    ['h', 'Windows アプリ'], ['Ludifolio', 'ゲームの新しい版と翻訳パッチを探す'], ['person-media-merger', '写真・動画を 1 人 1 フォルダに'],
+    ['h', 'ブラウザ拡張機能'], ['jd2-extensions', 'Linkex・Gofile から JDownloader 2 へ'],
+    ['h', '改造版（フォーク）'], ['videoduplicatefinder', '比較 85 秒 → 約 7 秒'], ['czkawka', '初回スキャン 約 27% 高速']];
+  document.getElementById('info').innerHTML = rows.map(([k, v]) => k === 'h' ? `<div class="h">${v}</div>` : `<div class="r"><span class="k">${k}</span>:<i>${'.'.repeat(80)}</i><span class="v">${v}</span></div>`).join('');
+  const c = document.createElement('canvas'); c.width = 400; c.height = 370; const x = c.getContext('2d');
+  x.fill(new Path2D('M0 370V80L80 0V145H320V80L400 0V290L320 370V225H80V290Z'));
+  const W = 40, H = 21, ch = '$@#%&8WM'; let out = '', n = 7;
+  for (let j = 0; j < H; j++) { for (let i = 0; i < W; i++) { n = (n * 73 + 41) % 1009; const a = x.getImageData((i + .5) * 400 / W, (j + .5) * 370 / H, 1, 1).data[3]; out += a > 128 ? ch[n % ch.length] : ' '; } out += '\n'; }
+  document.getElementById('art').textContent = out;
+</script>
+</body>
